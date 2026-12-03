@@ -4,3 +4,4 @@ bank
 results
 .DS_Store
 __pycache__/
+NGSF/tests/data/*.json
