@@ -2,3 +2,4 @@ venv
 .idea
 bank
 results
+.DS_Store
