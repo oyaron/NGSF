@@ -94,8 +94,9 @@ class Parameters:
 
         if self.upper == self.lower:
 
-            self.lower = kill_header(self.object_to_fit)[1][0] - 300
-            self.upper = kill_header(self.object_to_fit)[-1][0] + 300
+            spectrum = kill_header(self.object_to_fit)
+            self.lower = spectrum[0][0] - 300
+            self.upper = spectrum[-1][0] + 300
 
             interval = int((self.upper - self.lower) / self.resolution)
             self.lam = np.linspace(self.lower, self.upper, interval)

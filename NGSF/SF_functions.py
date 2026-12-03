@@ -279,7 +279,7 @@ def core(
         dd = d[idx[0]][idx[1]]
         sn_flux = sn[0, idx[1], :]
         gal_flux = gal[idx[0], 0, :]
-        sn_cont = bb * np.nanmean(sn_flux * 10 ** (-0.4 * extcon * Alam(lam)))
+        sn_cont = bb * np.nanmean(sn_flux)
         gal_cont = dd * np.nanmean(gal_flux)
         sum_cont = sn_cont + gal_cont
         sn_cont = sn_cont / sum_cont
