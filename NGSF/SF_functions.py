@@ -1,7 +1,6 @@
 import numpy as np
 from scipy import interpolate
 import extinction
-from extinction import apply
 from astropy import table
 from astropy.io import ascii
 import itertools
@@ -92,12 +91,9 @@ def Alam(lamin, A_v=1, R_v=3.1):
     the extinction law.
     """
 
-    flux = np.ones(len(lamin))
-    flux = [float(x) for x in flux]
-    lamin = np.array([float(i) for i in lamin])
-    redreturn = apply(extinction.ccm89(lamin, A_v, R_v), flux)
+    lamin = np.asarray(lamin, dtype=float)
 
-    return redreturn
+    return extinction.ccm89(lamin, A_v, R_v)
 
 
 def error_obj(kind, lam, object_to_fit):
